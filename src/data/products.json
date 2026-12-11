@@ -1,0 +1,281 @@
+[
+  {
+    "_id": "68152fc8a4ec45eeaa7eff75",
+    "name": "Beras Cap Bunga",
+    "stock": 100,
+    "unit": "kg",
+    "category": "Bahan Pokok",
+    "createdAt": "2025-05-01T10:00:00.000Z",
+    "updatedAt": "2025-05-01T10:00:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff76",
+    "name": "Indomie Goreng",
+    "stock": 200,
+    "unit": "pcs",
+    "category": "Makanan Instan",
+    "createdAt": "2025-05-01T10:01:00.000Z",
+    "updatedAt": "2025-05-01T10:01:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff77",
+    "name": "Aqua Botol 600ml",
+    "stock": 150,
+    "unit": "botol",
+    "category": "Minuman",
+    "createdAt": "2025-05-01T10:02:00.000Z",
+    "updatedAt": "2025-05-01T10:02:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff78",
+    "name": "Rinso Deterjen 800g",
+    "stock": 80,
+    "unit": "pcs",
+    "category": "Kebutuhan Rumah Tangga",
+    "createdAt": "2025-05-01T10:03:00.000Z",
+    "updatedAt": "2025-05-01T10:03:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff79",
+    "name": "Susu UHT 1L",
+    "stock": 180,
+    "unit": "botol",
+    "category": "Minuman",
+    "createdAt": "2025-05-01T10:04:00.000Z",
+    "updatedAt": "2025-05-01T10:04:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff7a",
+    "name": "Gulaku 1kg",
+    "stock": 90,
+    "unit": "kg",
+    "category": "Bahan Pokok",
+    "createdAt": "2025-05-01T10:05:00.000Z",
+    "updatedAt": "2025-05-01T10:05:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff7b",
+    "name": "Minyak Goreng Bimoli 1L",
+    "stock": 60,
+    "unit": "liter",
+    "category": "Bahan Pokok",
+    "createdAt": "2025-05-01T10:06:00.000Z",
+    "updatedAt": "2025-05-01T10:06:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff7c",
+    "name": "Telur Ayam 1 Papan",
+    "stock": 300,
+    "unit": "pak",
+    "category": "Bahan Pokok",
+    "createdAt": "2025-05-01T10:07:00.000Z",
+    "updatedAt": "2025-05-01T10:07:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff7d",
+    "name": "Sabun Lifebuoy 100g",
+    "stock": 120,
+    "unit": "pcs",
+    "category": "Kebutuhan Pribadi",
+    "createdAt": "2025-05-01T10:08:00.000Z",
+    "updatedAt": "2025-05-01T10:08:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff7e",
+    "name": "Pepsodent Pasta Gigi 190g",
+    "stock": 90,
+    "unit": "pcs",
+    "category": "Kebutuhan Pribadi",
+    "createdAt": "2025-05-01T10:09:00.000Z",
+    "updatedAt": "2025-05-01T10:09:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff7f",
+    "name": "Tissue Paseo 250 Sheet",
+    "stock": 70,
+    "unit": "pcs",
+    "category": "Kebutuhan Rumah Tangga",
+    "createdAt": "2025-05-01T10:10:00.000Z",
+    "updatedAt": "2025-05-01T10:10:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff80",
+    "name": "Teh Botol Sosro 350ml",
+    "stock": 110,
+    "unit": "botol",
+    "category": "Minuman",
+    "createdAt": "2025-05-01T10:11:00.000Z",
+    "updatedAt": "2025-05-01T10:11:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff81",
+    "name": "Sabun Lifebuoy Cair 250ml",
+    "stock": 130,
+    "unit": "botol",
+    "category": "Kebutuhan Pribadi",
+    "createdAt": "2025-05-01T10:12:00.000Z",
+    "updatedAt": "2025-05-01T10:12:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff82",
+    "name": "Roma Biskuit Kelapa 300g",
+    "stock": 85,
+    "unit": "pcs",
+    "category": "Snack",
+    "createdAt": "2025-05-01T10:13:00.000Z",
+    "updatedAt": "2025-05-01T10:13:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff83",
+    "name": "Chitato Rasa Sapi Panggang 68g",
+    "stock": 60,
+    "unit": "pcs",
+    "category": "Snack",
+    "createdAt": "2025-05-01T10:14:00.000Z",
+    "updatedAt": "2025-05-01T10:14:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff84",
+    "name": "Kecap ABC Manis 600ml",
+    "stock": 50,
+    "unit": "botol",
+    "category": "Bumbu Dapur",
+    "createdAt": "2025-05-01T10:15:00.000Z",
+    "updatedAt": "2025-05-01T10:15:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff85",
+    "name": "Sikat Gigi Formula",
+    "stock": 95,
+    "unit": "pcs",
+    "category": "Kebutuhan Pribadi",
+    "createdAt": "2025-05-01T10:16:00.000Z",
+    "updatedAt": "2025-05-01T10:16:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff86",
+    "name": "Masker Medis Sensi 3 Ply",
+    "stock": 180,
+    "unit": "pcs",
+    "category": "Kesehatan",
+    "createdAt": "2025-05-01T10:17:00.000Z",
+    "updatedAt": "2025-05-01T10:17:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff87",
+    "name": "Baygon Semprot 600ml",
+    "stock": 120,
+    "unit": "kaleng",
+    "category": "Kebutuhan Rumah Tangga",
+    "createdAt": "2025-05-01T10:18:00.000Z",
+    "updatedAt": "2025-05-01T10:18:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff88",
+    "name": "Yakult 5 pcs",
+    "stock": 50,
+    "unit": "pak",
+    "category": "Minuman",
+    "createdAt": "2025-05-01T10:19:00.000Z",
+    "updatedAt": "2025-05-01T10:19:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff89",
+    "name": "Sosis So Nice",
+    "stock": 70,
+    "unit": "bungkus",
+    "category": "Makanan Beku",
+    "createdAt": "2025-05-01T10:20:00.000Z",
+    "updatedAt": "2025-05-01T10:20:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff8a",
+    "name": "Snack Kentang Lays 150g",
+    "stock": 220,
+    "unit": "pcs",
+    "category": "Makanan Ringan",
+    "createdAt": "2025-05-01T10:21:00.000Z",
+    "updatedAt": "2025-05-01T10:21:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff8b",
+    "name": "SilverQueen Cokelat 200g",
+    "stock": 80,
+    "unit": "batang",
+    "category": "Snack",
+    "createdAt": "2025-05-01T10:22:00.000Z",
+    "updatedAt": "2025-05-01T10:22:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff8c",
+    "name": "BlueBand Butter 250g",
+    "stock": 90,
+    "unit": "pcs",
+    "category": "Bahan Pokok",
+    "createdAt": "2025-05-01T10:23:00.000Z",
+    "updatedAt": "2025-05-01T10:23:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff8d",
+    "name": "Air Mineral Cleo 1500ml",
+    "stock": 90,
+    "unit": "botol",
+    "category": "Minuman",
+    "createdAt": "2025-05-01T10:24:00.000Z",
+    "updatedAt": "2025-05-01T10:24:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff8e",
+    "name": "Dettol Antiseptik 95ml",
+    "stock": 40,
+    "unit": "botol",
+    "category": "Kesehatan",
+    "createdAt": "2025-05-01T10:25:00.000Z",
+    "updatedAt": "2025-05-01T10:25:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff8f",
+    "name": "Baterai ABC AA 2pcs",
+    "stock": 100,
+    "unit": "pak",
+    "category": "Elektronik",
+    "createdAt": "2025-05-01T10:26:00.000Z",
+    "updatedAt": "2025-05-01T10:26:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff90",
+    "name": "Tepung Terigu Rosebrand 1kg",
+    "stock": 150,
+    "unit": "kg",
+    "category": "Bahan Pokok",
+    "createdAt": "2025-05-01T10:27:00.000Z",
+    "updatedAt": "2025-05-01T10:27:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff91",
+    "name": "Kanzler Crispy Chicken Nugget 500g",
+    "stock": 75,
+    "unit": "bungkus",
+    "category": "Makanan Beku",
+    "createdAt": "2025-05-01T10:28:00.000Z",
+    "updatedAt": "2025-05-01T10:28:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff92",
+    "name": "Ice Cream Walls Cup",
+    "stock": 95,
+    "unit": "pcs",
+    "category": "Makanan Beku",
+    "createdAt": "2025-05-01T10:29:00.000Z",
+    "updatedAt": "2025-05-01T10:29:00.000Z"
+  },
+  {
+    "_id": "68152fc8a4ec45eeaa7eff93",
+    "name": "Sabun Cuci Muka Garnier 100ml",
+    "stock": 130,
+    "unit": "botol",
+    "category": "Kebutuhan Pribadi",
+    "createdAt": "2025-05-01T10:30:00.000Z",
+    "updatedAt": "2025-05-01T10:30:00.000Z"
+  }
+]

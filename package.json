@@ -5,13 +5,16 @@
   "main": "src/bin/www",
   "scripts": {
     "dev": "npx nodemon",
-    "test": "jest --detectOpenHandles --coverage"
+    "start": "node src/bin/www",
+    "test": "jest --detectOpenHandles --forceExit --verbose --coverage",
+    "silent-test": "jest --detectOpenHandles --forceExit --verbose --silent"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
     "jest": "^29.7.0",
+    "mongodb-memory-server": "^10.1.4",
     "nodemon": "^3.1.10",
     "supertest": "^7.1.0"
   },
@@ -22,6 +25,7 @@
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mongodb": "^6.16.0"
+    "mongodb": "^6.16.0",
+    "zod": "^3.24.3"
   }
 }
