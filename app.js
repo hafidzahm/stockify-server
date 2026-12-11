@@ -16,7 +16,7 @@ const corsOptions = {
 };
 
 // Handle preflight requests for all routes
-app.options("*", cors(corsOptions));
+app.options("/*splat", cors(corsOptions));
 
 // Enable CORS for all other requests
 app.use(cors(corsOptions));
