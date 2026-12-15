@@ -8,6 +8,7 @@ let mongoServer;
 let connection;
 let db;
 let access_token;
+let refresh_token;
 
 beforeAll(async () => {
   mongoServer = await MongoMemoryServer.create();
@@ -35,6 +36,9 @@ beforeAll(async () => {
   const accessTokenCookie = cookies.find((cookie) =>
     cookie.startsWith("access_token")
   );
+  const refreshTokenCookie = cookies.find((cookie) =>
+    cookie.startsWith("refresh_token")
+  );
 
   expect(accessTokenCookie).toBeDefined();
 
@@ -44,12 +48,12 @@ beforeAll(async () => {
   if (refreshTokenCookie) {
     refresh_token = refreshTokenCookie.split(";")[0]; // Simpan refresh_token
   }
-});
+}, 60000);
 
 afterAll(async () => {
   if (connection) await connection.close();
   if (mongoServer) await mongoServer.stop();
-});
+}, 60000);
 
 afterEach(async () => {
   await db.collection("users").deleteMany({ username: { $ne: "admin" } });

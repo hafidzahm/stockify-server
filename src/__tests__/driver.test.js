@@ -34,12 +34,12 @@ beforeAll(async () => {
     cookie.startsWith("access_token")
   );
   access_token = accessTokenCookie.split(";")[0];
-});
+}, 60000);
 
 afterAll(async () => {
   if (connection) await connection.close();
   if (mongoServer) await mongoServer.stop();
-});
+}, 60000);
 
 afterEach(async () => {
   await db.collection("orders").deleteMany({});
