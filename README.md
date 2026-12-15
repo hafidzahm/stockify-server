@@ -59,3 +59,20 @@ npm test
 
 Tests use `mongodb-memory-server`, so they do not need Docker or a
 running MongoDB.
+
+## CI/CD
+
+GitHub Actions (`.github/workflows/ci-cd.yml`):
+
+- Pull requests and pushes to `main`: test job (`npm ci`, Jest serially,
+  dummy test-only env values; tests use `mongodb-memory-server`).
+- Pushes to `main` only, after tests pass: build the server image and
+  push it to GHCR as `ghcr.io/hafidzahm/stockify-server:<commit-sha>`
+  and `:main`, then deploy to the EC2 over SSH — pull the image with
+  Docker Compose (`SERVER_IMAGE` in the EC2 `.env`), start it, prune
+  old images, and health-check `GET /api/`. The deploy job fails if
+  the health check fails.
+
+Required GitHub Actions secrets (names only): `EC2_HOST`, `EC2_USER`,
+`EC2_SSH_KEY` (a dedicated deploy key, not a personal key). Real app
+and MongoDB secrets stay only in the EC2 `.env`; CI does not need them.
