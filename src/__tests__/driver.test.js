@@ -378,7 +378,7 @@ describe("PATCH /api/driver/orders/:id", () => {
       });
 
     expect(res.statusCode).toBe(200);
-    expect(res.body).toHaveProperty("message", "Checked 5 pcs of Product A.");
+    expect(res.body).toHaveProperty("message", "Driver checked 5 pcs of Product A.");
   });
 
   test("Should return 400 if productId is not provided", async () => {
