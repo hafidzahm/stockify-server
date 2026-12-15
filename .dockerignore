@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+coverage
+.env
+.env.*
+!.env.example
+.git
+.github
+dist
+*.md
+!README.md
+db.drawio.png
