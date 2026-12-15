@@ -49,12 +49,12 @@ beforeAll(async () => {
   if (refreshTokenCookie) {
     refresh_token = refreshTokenCookie.split(";")[0];
   }
-});
+}, 60000);
 
 afterAll(async () => {
   if (connection) await connection.close();
   if (mongoServer) await mongoServer.stop();
-});
+}, 60000);
 
 afterEach(async () => {
   await db.collection("products").deleteMany({});

@@ -1,0 +1,118 @@
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Dummy test-only values. Tests replace the DB with
+      # mongodb-memory-server, but app load requires these to be set.
+      # Real secrets stay only in the EC2 .env and are never in CI.
+      MONGODB_URI: mongodb://127.0.0.1:27017/stockify
+      ACCESS_TOKEN_SECRET: test-only-not-a-real-secret
+      REFRESH_TOKEN_SECRET: test-only-not-a-real-secret
+      WAREHOUSE_PASSWORD: test-only-not-a-real-password
+      CLIENT: http://localhost:5173
+      PORT: "3000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cache mongodb-memory-server binary
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.cache/mongodb-memory-server
+          key: mongodb-memory-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npm ci --no-audit --no-fund
+      # Serial: each suite starts its own in-memory MongoDB.
+      - run: npx jest --runInBand --forceExit --testTimeout=30000
+
+  build-push:
+    name: Build and push image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/hafidzahm/stockify-server:${{ github.sha }}
+            ghcr.io/hafidzahm/stockify-server:main
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy to EC2
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build-push
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    env:
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+      EC2_USER: ${{ secrets.EC2_USER }}
+      EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+      GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SERVER_IMAGE: ghcr.io/hafidzahm/stockify-server:${{ github.sha }}
+    steps:
+      - name: Deploy over SSH
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i $HOME/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=15 $EC2_USER@$EC2_HOST"
+          # Short-lived GITHUB_TOKEN, piped over SSH, never logged.
+          printf '%s' "$GHCR_TOKEN" | $SSH "docker login ghcr.io -u hafidzahm --password-stdin"
+          $SSH "set -euo pipefail
+            cd ~/stockify-server
+            git fetch origin main
+            git checkout main
+            git pull --ff-only origin main
+            grep -v '^SERVER_IMAGE=' .env > .env.tmp || true
+            printf 'SERVER_IMAGE=%s\n' '$SERVER_IMAGE' >> .env.tmp
+            mv .env.tmp .env
+            chmod 600 .env
+            docker compose pull server
+            docker compose up -d
+            for i in \$(seq 1 30); do
+              if curl -fs http://127.0.0.1:3000/api/; then echo; echo HEALTH-OK; break; fi
+              if [ \"\$i\" = 30 ]; then docker compose ps; docker compose logs --tail=50 server; exit 1; fi
+              sleep 2
+            done
+            docker compose ps
+            docker image prune -af
+            docker builder prune -af
+            df -h / | tail -1"
+          $SSH "docker logout ghcr.io" || true

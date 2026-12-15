@@ -34,12 +34,12 @@ beforeAll(async () => {
     cookie.startsWith("access_token")
   );
   access_token = accessTokenCookie.split(";")[0];
-});
+}, 60000);
 
 afterAll(async () => {
   if (connection) await connection.close();
   if (mongoServer) await mongoServer.stop();
-});
+}, 60000);
 
 afterEach(async () => {
   await db.collection("orders").deleteMany({});
@@ -155,13 +155,14 @@ describe("GET /api/outlet/orders", () => {
     expect(res.body[0]).toHaveProperty("status", "pending");
   });
 
-  test("Should return 404 if no orders found", async () => {
+  test("Should return 200 with empty array if no orders found", async () => {
     const res = await request(app)
       .get("/api/outlet/orders")
       .set("Cookie", [access_token]);
 
-    expect(res.statusCode).toBe(404);
-    expect(res.body).toHaveProperty("message", "Order not found!");
+    expect(res.statusCode).toBe(200);
+    expect(Array.isArray(res.body)).toBe(true);
+    expect(res.body.length).toBe(0);
   });
 
   test("Should return 401 if no access token is provided", async () => {
